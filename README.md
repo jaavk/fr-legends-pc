@@ -2,9 +2,9 @@
 
 FR Legends PC brings the Android drifting game FR Legends to Windows. Pick a car, fit it out in the garage, then take it onto a circuit to practice holding a slide or put together a scoring run against the clock. The download runs directly on Windows and includes everything needed for local play.
 
-**[Download for Windows](https://github.com/jaavk/fr-legends-pc/releases/latest/download/FR-Legends-PC.exe)** ? **[Join the Discord](https://discord.gg/jFf6rKjGAp)**
+**[Download for Windows](https://github.com/jaavk/fr-legends-pc/releases/latest/download/FR-Legends-PC.exe)** · **[Join the Discord](https://discord.gg/jFf6rKjGAp)**
 
-[Release notes](https://github.com/jaavk/fr-legends-pc/releases/latest) ? [Checksums and scan results](docs/verification.md)
+[Release notes](https://github.com/jaavk/fr-legends-pc/releases/latest) · [Checksums and scan results](docs/verification.md)
 
 ## From Android to Windows
 
