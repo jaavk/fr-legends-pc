@@ -21,14 +21,21 @@ jobs:
           TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           set -euo pipefail
-          gh release download "$TAG" --repo "$REPO" --pattern FR-Legends-PC-Windows.zip --pattern SHA256SUMS.txt --pattern WINDOWS-FILES.sha256
+          gh release download "$TAG" --repo "$REPO" --pattern 'FR-Legends-PC*' --pattern SHA256SUMS.txt --pattern WINDOWS-FILES.sha256
           sha256sum --check SHA256SUMS.txt
-          unzip -q FR-Legends-PC-Windows.zip -d extracted
-          (cd extracted && sha256sum --check ../WINDOWS-FILES.sha256)
+          if [[ -f FR-Legends-PC.exe ]]; then
+            mkdir -p scan
+            cp FR-Legends-PC.exe scan/
+            payload=FR-Legends-PC.exe
+          else
+            payload=FR-Legends-PC-Windows.zip
+          fi
+          python3 -m zipfile -e "$payload" scan/extracted
+          (cd scan/extracted && sha256sum --check ../../WINDOWS-FILES.sha256)
       - name: Scan extracted files with ClamAV
         run: |
           set -euo pipefail
           docker pull clamav/clamav:stable
           docker image inspect --format '{{index .RepoDigests 0}}' clamav/clamav:stable
           docker run --rm --network none --entrypoint clamscan clamav/clamav:stable --version
-          docker run --rm --network none -v "$PWD/extracted:/scan:ro" --entrypoint clamscan clamav/clamav:stable --recursive --infected --max-filesize=512M --max-scansize=1024M /scan
+          docker run --rm --network none -v "$PWD/scan:/scan:ro" --entrypoint clamscan clamav/clamav:stable --recursive --infected --max-filesize=512M --max-scansize=1024M /scan

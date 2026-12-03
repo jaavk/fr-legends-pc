@@ -1,28 +1,25 @@
 # Verify the Windows download
 
-The first packaged Windows release contains 161 files. Each archived file was compared byte-for-byte by SHA-256 with its counterpart in the Windows build. The launcher and game player are unsigned. Windows cannot use an Authenticode signature to verify their publisher.
+## Windows build 2 ? single EXE
 
-## Check the ZIP before extracting
-
-Download **FR-Legends-PC-Windows.zip** and **SHA256SUMS.txt** from the same release. Open PowerShell in your Downloads folder and run:
+Download **FR-Legends-PC.exe** from Releases. In PowerShell, open its download folder and run:
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FR-Legends-PC-Windows.zip').Hash
-Get-Content -LiteralPath '.\SHA256SUMS.txt'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\FR-Legends-PC.exe'
 ```
 
-Compare the 64 hexadecimal characters. Uppercase and lowercase are equivalent. For **Windows build 1**, the archive digest is:
+The expected SHA-256 digest is:
 
 ```text
-66665675cd320fc558203b823a4f154c174077b55b5fdd50346c48d3b9ec6974
+4820e75c351e8eefc5ef20a1e26ca418ff1f45a57e6e09862bbd6a992ac84c9f
 ```
 
-**WINDOWS-FILES.sha256** lists a digest and relative path for every file inside the ZIP. A matching digest confirms you have the published bytes. Antivirus results address a different question: whether the scanner recognized a threat in those bytes.
+The executable is unsigned. Its release includes **SHA256SUMS.txt** for the download and **WINDOWS-FILES.sha256** for the embedded build. The automated check verifies both before scanning the launcher and the extracted files with ClamAV. A matching hash identifies the published bytes. An antivirus scan can miss unrecognized threats.
 
-## Antivirus evidence
+The single-file build passed the game's local Windows smoke test in a folder containing only the downloaded-format executable. The test reached the garage and track and passed the drift, camera and pause checks.
 
-The release workflow downloads the published ZIP, verifies its digest, extracts it, checks the file manifest and scans the extracted directory with ClamAV. The public log records the scanner image digest, engine and signature database version, scan counts and outcome. Look for a completed scan and review its summary. A scan can miss new or unrecognized threats.
+[View public release scan runs](https://github.com/jaavk/fr-legends-pc/actions/workflows/scan.yml)
 
-[View release scan runs](https://github.com/jaavk/fr-legends-pc/actions/workflows/scan.yml)
+## Windows build 1 ? ZIP
 
-ClamAV 1.5.5 (signature database 28196) scanned all 161 extracted files in Windows build 1 and reported **0 infected files**. [View the completed scan](https://github.com/jaavk/fr-legends-pc/actions/runs/47170426477)
+The original ZIP and its checksums remain in the [build 1 release](https://github.com/jaavk/fr-legends-pc/releases/tag/windows-build-1). ClamAV scanned the 161 extracted files and reported zero detections. [Build 1 scan log](https://github.com/jaavk/fr-legends-pc/actions/runs/47170426477)

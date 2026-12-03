@@ -2,13 +2,13 @@
 
 FR Legends PC brings the Android drifting game FR Legends to Windows. Pick a car, fit it out in the garage, then take it onto a circuit to practice holding a slide or put together a scoring run against the clock. The download runs directly on Windows and includes everything needed for local play.
 
-**[Download the Windows ZIP](https://github.com/jaavk/fr-legends-pc/releases/latest/download/FR-Legends-PC-Windows.zip)** · [Release notes](https://github.com/jaavk/fr-legends-pc/releases/latest) · [File verification and scan results](docs/verification.md)
+**[Download FR Legends PC for Windows](https://github.com/jaavk/fr-legends-pc/releases/latest/download/FR-Legends-PC.exe)** · [Release notes](https://github.com/jaavk/fr-legends-pc/releases/latest) · [File verification and scan results](docs/verification.md)
 
 ## From Android to Windows
 
 The port starts with the cars, tracks and garage catalog from **FR Legends 0.4.9 on Android**. The Windows project imports the vehicle and circuit assets into Unity. It also uses the Android garage thumbnails and part compatibility lists, so selecting a different car changes which bumpers, body kits and other parts you can fit. The catalog spans **24 cars, 107 body kits and 22 tracks**.
 
-On PC, the launcher starts a standalone Windows player built with **Unity 6000.6.11f1**. It loads the game data from the included Runtime folder. You can go straight from extracting the ZIP to driving, without installing an Android emulator, copying an APK or connecting a phone.
+On PC, the launcher starts a standalone Windows player built with **Unity 6000.6.11f1**. The download contains the player, Mono runtime and game data. Open the EXE to play directly on Windows.
 
 ### How it drives on PC
 
@@ -18,11 +18,11 @@ The desktop chase camera follows the direction of the slide and keeps the horizo
 
 ## Start driving
 
-1. Download **FR-Legends-PC-Windows.zip** from Releases. Choose **Extract All** in Windows Explorer.
-2. Open the extracted folder and double-click **FR Legends.exe**. Keep the entire **Runtime** folder next to it whenever you move the game.
-3. For a first run, choose **Practice**, pick a track, then select **Drive**. Press **Space** for the handbrake and **R** to return to the track start.
+1. Download **FR-Legends-PC.exe** from the link above (110 MiB).
+2. Double-click the EXE. On each launch it prepares about 447 MiB of game files in your Windows temporary folder, then opens the game. Allow at least 500 MiB of free space on the drive containing that folder.
+3. Choose **Practice**, pick a track, then select **Drive**. Press **Space** for the handbrake and **R** to return to the track start.
 
-The ZIP includes the launcher, Unity player, Mono runtime and game data. The small EXE at the top of this repository is the launcher alone.
+You can move the downloaded EXE to another folder. The launcher removes its temporary game files after a normal exit. Your Windows garage and settings use the existing player profile.
 
 ## In the garage
 
@@ -55,8 +55,8 @@ Under **Settings → Control**, the steering dead zone defaults to 8% and can be
 
 | Symptom | What to check |
 | --- | --- |
-| Launcher says it could not start the game | Open the extracted folder and look for `Runtime/FRLegendsUnity.exe`. Extract the complete release ZIP again if it is missing. |
-| Downloaded ZIP has no Runtime folder | Choose **FR-Legends-PC-Windows.zip** in the release's Assets section. |
+| The launcher reports a disk or access error | Check free space and write access in your Windows temporary folder, then open the EXE again. |
+| The download contains repository files | Use **FR-Legends-PC.exe** in the release assets. |
 | Controller drifts at rest | Increase the steering dead zone in **Settings → Control**. |
 | A Free Run room cannot be joined | Check the region, whether the room allows mid-session entry, and whether its track has a supported online grid. |
 
