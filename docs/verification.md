@@ -24,3 +24,5 @@ Compare the 64 hexadecimal characters. Uppercase and lowercase are equivalent. F
 The release workflow downloads the published ZIP, verifies its digest, extracts it, checks the file manifest and scans the extracted directory with ClamAV. The public log records the scanner image digest, engine and signature database version, scan counts and outcome. Look for a completed scan and review its summary. A scan can miss new or unrecognized threats.
 
 [View release scan runs](https://github.com/jaavk/fr-legends-pc/actions/workflows/scan.yml)
+
+ClamAV 1.5.5 (signature database 28196) scanned all 161 extracted files in Windows build 1 and reported **0 infected files**. [View the completed scan](https://github.com/jaavk/fr-legends-pc/actions/runs/47170426477)
