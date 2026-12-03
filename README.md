@@ -1,8 +1,20 @@
 # FR Legends PC
 
-A Windows build of FR Legends with a customizable garage, practice sessions and 120-second Timed Drift runs. The build uses the FR Legends 0.4.9 catalog of 24 cars, 107 body kits and 22 tracks. Handling and scoring are reconstructions.
+FR Legends PC brings the Android drifting game FR Legends to Windows. Pick a car, fit it out in the garage, then take it onto a circuit to practice holding a slide or put together a scoring run against the clock. The download runs directly on Windows and includes everything needed for local play.
 
 **[Download the Windows ZIP](https://github.com/jaavk/fr-legends-pc/releases/latest/download/FR-Legends-PC-Windows.zip)** · [Release notes](https://github.com/jaavk/fr-legends-pc/releases/latest) · [File verification and scan results](docs/verification.md)
+
+## From Android to Windows
+
+The port starts with the cars, tracks and garage catalog from **FR Legends 0.4.9 on Android**. The Windows project imports the vehicle and circuit assets into Unity. It also uses the Android garage thumbnails and part compatibility lists, so selecting a different car changes which bumpers, body kits and other parts you can fit. The catalog spans **24 cars, 107 body kits and 22 tracks**.
+
+On PC, the launcher starts a standalone Windows player built with **Unity 6000.6.11f1**. It loads the game data from the included Runtime folder. You can go straight from extracting the ZIP to driving, without installing an Android emulator, copying an APK or connecting a phone.
+
+### How it drives on PC
+
+The port reconstructs car handling and drift scoring for the Windows player. Its suspension and collision behavior follow the Android game's rules for how the body pitches, rolls and reacts to a hit. Scrape a wall and the panels near the impact pick up damage. A hard enough hit can detach a bumper or spoiler. Leaving the track repairs the car for the next run.
+
+The desktop chase camera follows the direction of the slide and keeps the horizon level on banked corners. Right-drag to look around the car, then release while moving to let the view settle behind it. Press **C** once from chase view for the Android-style driver camera that follows head movement, or again for a forward-facing cockpit view. Keyboard, analog gamepad controls and Logitech G923 wheel inputs all work with the Windows player.
 
 ## Start driving
 
@@ -36,7 +48,7 @@ Under **Settings → Control**, the steering dead zone defaults to 8% and can be
 ## Modes and current limits
 
 - **Practice** gives you time to learn a track. **Timed Drift** gives you two minutes to score.
-- **Free Run** supports joining compatible Android-hosted rooms from **Play → Multiplayer**. Select the host's region and join by listing or code. Room chat opens with **T**. Online features depend on the game service. This release has no new live multiplayer test.
+- **Free Run** supports joining compatible Android-hosted rooms from **Play → Multiplayer**. Select the host's region and join by listing or code. Other drivers see the car equipped in your Windows garage, including its paint, parts and stance. Room chat opens with **T**. Online features depend on the game service. This release has no new live multiplayer test.
 - Hosting, online battles, AI battles, livery editing and the shop economy are unfinished. Gymkhana 1 and GunSai Short lack online starting grids in this build.
 
 ## Troubleshooting
